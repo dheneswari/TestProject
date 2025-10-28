@@ -1,0 +1,87 @@
+﻿<UserControl x:Class="TestProject.View.Main.QuotationCreate"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:components="clr-namespace:TestProject.Components"
+             xmlns:data="clr-namespace:TestProject.Data"
+             xmlns:local="clr-namespace:TestProject.View.Main"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Grid Background="AliceBlue">
+        <Grid Margin="30">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Title -->
+            <TextBlock Text="Quotation Entry"
+                   FontSize="22"
+                   FontWeight="Bold"
+                   Foreground="#333"
+                   Margin="0 0 0 20"/>
+
+            <!-- Form -->
+            <StackPanel Grid.Row="1" VerticalAlignment="Top">
+
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="Quotation ID:" Width="150" VerticalAlignment="Center"/>
+                    <TextBox Width="250" Text="{Binding quotationData.QuotationID, UpdateSourceTrigger=PropertyChanged}"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="Date:" Width="150" VerticalAlignment="Center"/>
+                    <DatePicker Width="250" SelectedDate="{Binding quotationData.dateTime, Mode=TwoWay}"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="Supplier Name:" Width="150" VerticalAlignment="Center"/>
+                    <TextBox Width="250" Text="{Binding quotationData.SupplierName, UpdateSourceTrigger=PropertyChanged}"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="Supplier ID:" Width="150" VerticalAlignment="Center"/>
+                    <TextBox Width="250" Text="{Binding quotationData.SupplierID, UpdateSourceTrigger=PropertyChanged}"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="Supplier Attn:" Width="150" VerticalAlignment="Center"/>
+                    <TextBox Width="250" Text="{Binding quotationData.SupplierAttn, UpdateSourceTrigger=PropertyChanged}"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="Product Type:" Width="150" VerticalAlignment="Center"/>
+                    <ComboBox Width="250" SelectedItem="{Binding quotationData.ProductType, Mode=TwoWay}"
+                          ItemsSource="{Binding ProductTypeList}"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="Packing Type:" Width="150" VerticalAlignment="Center"/>
+                    <ComboBox Width="250" SelectedItem="{Binding quotationData.PackingType, Mode=TwoWay}"
+                          ItemsSource="{Binding PackingTypeList}"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="Valid Until:" Width="150" VerticalAlignment="Center"/>
+                    <DatePicker Width="250" SelectedDate="{Binding quotationData.ValidDateTime, Mode=TwoWay}"/>
+                </StackPanel>
+            </StackPanel>
+
+            <!-- Buttons -->
+            <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0 20 0 0">
+                <Button Content="Submit"
+                    Width="100"
+                    Height="30"
+                    Background="#3B82F6"
+                    Foreground="White"
+                    Command="{Binding OnSubmitCommand}"/>
+                <Button Content="Cancel"
+                    Width="100"
+                    Height="30"
+                    Command="{Binding OnCancelCommand}"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</UserControl>
